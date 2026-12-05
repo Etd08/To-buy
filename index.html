@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#f5f7f5">
+  <meta name="description" content="Your personal shopping list.">
+
+  <title>To-buy</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+
+<body>
+
+  <main class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+
+      <a class="logo" href="#">To-buy<span>.</span></a>
+
+      <div class="header-actions">
+
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle theme"
+          title="Toggle theme">
+          ☾
+        </button>
+
+        <!-- PROFILE BUTTON -->
+        
+<button
+  class="profile-button"
+  id="profileButton"
+  aria-label="Open profile dashboard"
+  aria-expanded="false"
+  aria-controls="profileMenu">
+
+  <img id="profileAvatar" src="" alt="">
+
+  <span id="profileFallback">U</span>
+
+</button>
+
+
+        
+<!-- PROFILE DASHBOARD -->
+<div class="profile-menu hidden" id="profileMenu">
+
+  <div class="profile-menu-header">
+
+    <img
+      id="dashboardPhoto"
+      src=""
+      alt="Profile picture">
+
+    <div class="profile-details">
+
+      <h3 id="dashboardName">Loading...</h3>
+
+      <p id="dashboardEmail"></p>
+
+    </div>
+
+  </div>
+
+  <div class="profile-divider"></div>
+
+  <button class="signout-btn" id="signOutBtn">
+    <span>↪</span>
+    Sign out
+  </button>
+
+</div>
+
+
+      </div>
+
+    </header>
+
+
+    <!-- LOGIN VIEW -->
+    <section id="loginView" class="login-view">
+
+      <div class="login-icon">✓</div>
+
+      <p class="eyebrow">
+        YOUR PERSONAL SHOPPING SPACE
+      </p>
+
+      <h1>
+        Everything you need.<br>
+        In one place.
+      </h1>
+
+      <p class="login-description">
+        Sign in with Google to access your personal
+        shopping list across your devices.
+      </p>
+
+      <button id="googleSignIn" class="google-btn">
+
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335"
+            d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5Z"/>
+
+          <path fill="#4285F4"
+            d="M46.1 24.5c0-1.6-.2-3.2-.5-4.7H24v9h12.4c-.5 2.9-2.2 5.4-4.7 7.1l7.4 5.7c4.5-4.2 7-10.3 7-17.1Z"/>
+
+          <path fill="#FBBC05"
+            d="M10.4 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.8-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6.1Z"/>
+
+          <path fill="#34A853"
+            d="M24 48c6.2 0 11.5-2 15.3-5.4l-7.4-5.7c-2.1 1.4-4.7 2.3-7.9 2.3-6.3 0-11.7-4.1-13.6-9.9l-7.8 6.1C6.5 43 14.6 48 24 48Z"/>
+        </svg>
+
+        <span>Continue with Google</span>
+
+      </button>
+
+      <p id="authMessage" class="auth-message" role="status">
+        Your list is private to your account.
+      </p>
+
+      <p class="privacy-note">
+        To-buy does not access your Gmail inbox.
+      </p>
+
+    </section>
+
+
+    <!-- MAIN APP -->
+    <section id="appView" class="app-view hidden">
+
+      <!-- ADD ITEM -->
+      <form class="add-box" id="addForm">
+
+        <input
+          type="text"
+          id="itemInput"
+          placeholder="Add an item..."
+          maxlength="100"
+          autocomplete="off"
+          required>
+
+        <button type="submit" class="add-btn">
+          Add <span>+</span>
+        </button>
+
+      </form>
+
+
+      <!-- LIST -->
+      <section class="list-section">
+
+        <div class="list-header">
+
+          <h2>Your items</h2>
+
+          <span id="countLabel">0 items</span>
+
+        </div>
+
+        <p id="syncStatus" class="sync-status">
+          Connecting to cloud...
+        </p>
+
+        <div
+          class="items-list"
+          id="itemsList"
+          aria-live="polite">
+        </div>
+
+      </section>
+
+    </section>
+
+
+    <footer>
+      Made by <a class = "link" href="https://etd08.github.io/ETD_08/">ETD_08</a>
+    </footer>
+
+  </main>
+
+
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>
