@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,11 +10,15 @@
   <meta name="theme-color" content="#f5f7f5">
   <meta name="description" content="Your personal shopping list.">
 
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="To-buy">
+
   <title>To-buy</title>
 
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:,">
   <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="/To-buy/manifest.json">
 </head>
 
 <body>
@@ -192,6 +197,16 @@
 
 
   <script type="module" src="script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/To-buy/service-worker.js", {
+      scope: "/To-buy/"
+    }).catch(console.error);
+  });
+}
+</script>
 
 </body>
 </html>
